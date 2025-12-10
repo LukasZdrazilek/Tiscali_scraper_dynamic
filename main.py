@@ -24,7 +24,7 @@ def load_all_links_with_playwright():
 
         print("Načtena úvodní stránka…")
 
-        # Cookie souhlas
+        # cookie souhlas
         try:
             page.click("button.fc-button.fc-cta-consent.fc-primary-button", timeout=3000)
             time.sleep(1)
@@ -33,18 +33,18 @@ def load_all_links_with_playwright():
 
         load_more_selector = "button.btn.btn-load-more"
 
-        # Najít tlačítko "Načíst další"
-        print("Hledám tlačítko 'Načíst další'…")
-        for i in range(4):
+        # najít tlačítko Načíst další
+        print("Hledám tlačítko Načíst další")
+        for i in range(6):
             if page.locator(load_more_selector).count() > 0:
-                print("→ Tlačítko nalezeno!")
+                print("Tlačítko nalezeno!")
                 break
-            page.mouse.wheel(0, 2000)
+            page.mouse.wheel(0, 1500)
             time.sleep(1.2)
 
-        # Kliknout
+        # klik
         if page.locator(load_more_selector).count() > 0:
-            print("Klikám na 'Načíst další'…")
+            print("Klikám na Načíst další")
             page.click(load_more_selector)
             time.sleep(2)
         else:
@@ -57,23 +57,20 @@ def load_all_links_with_playwright():
         last_article_count = 0
 
         for i in range(1000):
-            # Scroll dolů
-            page.mouse.wheel(0, 500)
-            time.sleep(0.25)  # ❗ delší pauza → necháme články načíst
+            # scroll dolů
+            page.mouse.wheel(0, 1000)
+            time.sleep(0.8)  # pauza na načtení článků
 
-            # Aktuální výška stránky
             new_height = page.evaluate("document.body.scrollHeight")
 
-            # Aktuální počet článků
             current_article_count = page.locator("h3.media-title a").count()
 
             print(f"Scroll {i}: vyska={new_height}, článků={current_article_count}")
 
-            # Kontrola, zda nepřibylo nic nového
             if new_height == last_height and current_article_count == last_article_count:
                 same_counter += 1
-                if same_counter >= 3:
-                    print("→ Konec stránky – nic nového se nenačítá.")
+                if same_counter >= 5:
+                    print("Konec stránky - nic nového se nenačítá.")
                     break
             else:
                 same_counter = 0
@@ -81,7 +78,6 @@ def load_all_links_with_playwright():
             last_height = new_height
             last_article_count = current_article_count
 
-        # Načíst odkazy
         links = page.eval_on_selector_all(
             "h3.media-title a",
             "els => els.map(e => e.href)"
