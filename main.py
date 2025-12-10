@@ -17,7 +17,7 @@ def load_all_links_with_playwright():
     base_url = "https://www.tiscali.cz"
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=False)
+        browser = p.chromium.launch(headless=True)    # headless=False zobrazí prohlížeč pro debug
         page = browser.new_page()
         page.goto(base_url)
         page.wait_for_load_state("networkidle")
